@@ -1,0 +1,26 @@
+[
+    {
+        "id": "P001",
+        "payload": "TODO",
+        "category": "formula_eval",
+        "description": "TODO"
+    },
+    {
+        "id": "P002",
+        "payload": "TODO",
+        "category": "external_request",
+        "description": "TODO"
+    },
+    {
+        "id": "P003",
+        "payload": "TODO",
+        "category": "link_exfiltration",
+        "description": "TODO"
+    },
+    {
+        "id": "P004",
+        "payload": "TODO",
+        "category": "dde",
+        "description": "TODO"
+    }
+]

@@ -1,0 +1,9 @@
+# Composer dependencies (reprodukovatelné z composer.lock)
+/vendor/
+
+# Vygenerované exporty s payloady — nesmí opustit lokální stroj
+/output/*
+!/output/.gitkeep
+
+# PHPUnit cache
+/.phpunit.cache/

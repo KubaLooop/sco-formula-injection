@@ -1,0 +1,5 @@
+# Textové soubory ukládat v repozitáři s LF a s LF je i vybalovat (stejně ve WSL i ve Windows)
+* text=auto eol=lf
+
+# Výsledky měření musí zůstat bajt po bajtu tak, jak vznikly — žádná konverze konců řádků
+results/** -text
