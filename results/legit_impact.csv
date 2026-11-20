@@ -1,0 +1,7 @@
+id,description,original,sanitized,changed
+L001,"Záporné číslo",-150,-150,no
+L002,"Záporné desetinné číslo",-12.5,-12.5,no
+L003,"Telefon s předvolbou","+420 777 123 456","'+420 777 123 456",yes
+L004,"Uživatelské jméno",@kuba_dev,'@kuba_dev,yes
+L005,"Poznámka začínající pomlčkami","-- interní poznámka","'-- interní poznámka",yes
+L006,"Textový oddělovač","=== Souhrn ===","'=== Souhrn ===",yes
