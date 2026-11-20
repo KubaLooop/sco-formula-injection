@@ -1,0 +1,8 @@
+[
+ {"id":"L001","value":"-150","description":"Záporné číslo"},
+ {"id":"L002","value":"-12.5","description":"Záporné desetinné číslo"},
+ {"id":"L003","value":"+420 777 123 456","description":"Telefon s předvolbou"},
+ {"id":"L004","value":"@kuba_dev","description":"Uživatelské jméno"},
+ {"id":"L005","value":"-- interní poznámka","description":"Poznámka začínající pomlčkami"},
+ {"id":"L006","value":"=== Souhrn ===","description":"Textový oddělovač"}
+]

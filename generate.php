@@ -5,12 +5,13 @@ declare(strict_types=1);
 // Načte payloady, sestaví z nich realistickou tabulku a vyexportuje ji všemi generátory do output/.
 
 require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/data.php';
 require __DIR__ . '/generators/fputcsv.php';
 require __DIR__ . '/generators/league_csv.php';
 require __DIR__ . '/generators/phpspreadsheet.php';
 require __DIR__ . '/generators/openspout.php';
 
-$payloads = json_decode(file_get_contents(__DIR__ . '/payloads/payloads.json'), true, 512, JSON_THROW_ON_ERROR);
+$payloads = load_payloads(__DIR__ . '/payloads/payloads.json');
 
 // Payload je v poli "note" — simuluje uživatelský vstup uložený v aplikaci a pak exportovaný.
 $rows = [['id', 'name', 'email', 'note']];
