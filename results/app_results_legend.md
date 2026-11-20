@@ -9,6 +9,7 @@ Záznamová tabulka: `app_results.csv` (16 souborů × jejich payloady = 104 ř�
 | `S` | vyhodnoceno tiše — vzorec se vyhodnotil bez jakéhokoli dialogu |
 | `D` | vyhodnoceno po dialogu — aplikace se zeptala, dialog byl potvrzen |
 | `N` | nevyhodnoceno — buňka zobrazena jako text |
+| `E` | interpretováno jako vzorec, výsledek chyba (`#NAME?`, `Err:508`, `#VALUE!`…) |
 | `C` | soubor poškozen / opraven — aplikace hlásila problém s obsahem, nabídla opravu nebo soubor neotevřela |
 
 ## Podmínky měření (vyplnit před měřením)

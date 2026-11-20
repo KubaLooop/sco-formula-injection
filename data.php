@@ -45,3 +45,18 @@ function load_legit(string $path): array
 {
     return load_records($path, ['id', 'value', 'description']);
 }
+
+/**
+ * Realistická exportní tabulka: hodnota je v poli "note" (simuluje uložený uživatelský vstup).
+ *
+ * @param list<array{id: string, value: string}> $records
+ */
+function build_rows(array $records): array
+{
+    $rows = [['id', 'name', 'email', 'note']];
+    foreach ($records as $r) {
+        $rows[] = [$r['id'], 'Test User', strtolower($r['id']) . '@example.com', $r['value']];
+    }
+
+    return $rows;
+}

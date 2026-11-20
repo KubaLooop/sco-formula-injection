@@ -16,16 +16,6 @@ require __DIR__ . '/generators/phpspreadsheet_explicit.php';
 require __DIR__ . '/generators/openspout.php';
 require __DIR__ . '/generators/openspout_sanitized.php';
 
-function build_rows(array $payloads): array
-{
-    $rows = [['id', 'name', 'email', 'note']];
-    foreach ($payloads as $p) {
-        $rows[] = [$p['id'], 'Test User', strtolower($p['id']) . '@example.com', $p['payload']];
-    }
-
-    return $rows;
-}
-
 $payloads = load_payloads(__DIR__ . '/payloads/payloads.json');
 
 $groups = [
@@ -47,7 +37,7 @@ $generators = [
 array_map('unlink', glob(__DIR__ . '/output/*.{csv,xlsx}', GLOB_BRACE));
 
 foreach ($groups as $suffix => $group) {
-    $rows = build_rows($group);
+    $rows = build_rows(array_map(fn ($p) => ['id' => $p['id'], 'value' => $p['payload']], $group));
     foreach ($generators as $function => [$name, $extension]) {
         $path = __DIR__ . "/output/{$name}{$suffix}.{$extension}";
         $function($rows, $path);
