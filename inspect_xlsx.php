@@ -20,6 +20,10 @@ $out = fopen(__DIR__ . '/results/cell_types.csv', 'w');
 fputcsv($out, ['file', 'payload_id', 'trigger', 'cell_type']);
 
 foreach (glob(__DIR__ . '/output/*.xlsx') as $xlsx) {
+    if (str_starts_with(basename($xlsx), '~$')) {
+        continue; // dočasný zámkový soubor Excelu, ne skutečný výstup
+    }
+
     $zip = new ZipArchive();
     if ($zip->open($xlsx) !== true) {
         throw new RuntimeException("Cannot open $xlsx");

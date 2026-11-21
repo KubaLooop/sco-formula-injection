@@ -34,7 +34,14 @@ $generators = [
     'export_openspout_sanitized'     => ['openspout_sanitized', 'xlsx'],
 ];
 
-array_map('unlink', glob(__DIR__ . '/output/*.{csv,xlsx}', GLOB_BRACE));
+// Smazat staré výstupy, aby inspektor nečetl soubory z dřívějších běhů.
+// Když soubor nejde smazat, je nejspíš otevřený v Excelu (Windows ho zamkl) — skončit se srozumitelnou hláškou.
+foreach (glob(__DIR__ . '/output/*.{csv,xlsx}', GLOB_BRACE) as $old) {
+    if (!@unlink($old) && file_exists($old)) {
+        fwrite(STDERR, 'Nelze přepsat ' . basename($old) . " — je nejspíš otevřený v Excelu. Zavři ho a spusť znovu.\n");
+        exit(1);
+    }
+}
 
 foreach ($groups as $suffix => $group) {
     $rows = build_rows(array_map(fn ($p) => ['id' => $p['id'], 'value' => $p['payload']], $group));

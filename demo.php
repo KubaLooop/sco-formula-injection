@@ -27,6 +27,13 @@ $files = [
 ];
 
 foreach ($files as $name => $export) {
-    $export("$dir/$name");
-    echo "$dir/$name\n";
+    $path = "$dir/$name";
+    $export($path);
+
+    // Jen pro demo: řádek "sep=," řekne Excelu, aby použil čárku jako oddělovač.
+    // Bez něj český Excel vezme ";" a celý řádek skončí v jednom sloupci, takže se nic nevyhodnotí.
+    // Měřené výstupy v generate.php tenhle řádek nemají, aby neovlivnil chování knihoven.
+    file_put_contents($path, "sep=,\n" . file_get_contents($path));
+
+    echo "$path\n";
 }
