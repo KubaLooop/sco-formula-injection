@@ -5,15 +5,19 @@
 #   3.              make safe        (otevře ošetřený XLSX — chyby jsou pryč)
 
 OUTPUT   := output
-VULN     := $(OUTPUT)/openspout.xlsx
-SAFE     := $(OUTPUT)/openspout_sanitized.xlsx
-VULN_CSV := $(OUTPUT)/demo/1_unprotected.csv
-SAFE_CSV := $(OUTPUT)/demo/2_sanitized.csv
+# PhpSpreadsheet ukládá WEBSERVICE v moderním tvaru (_xlfn.), takže Excel nevyskočí
+# s kompatibilní hláškou. Demo je pak plynulejší. Soubor je měřený, nic se v něm neupravuje.
+VULN     := $(OUTPUT)/phpspreadsheet.xlsx
+SAFE     := $(OUTPUT)/phpspreadsheet_explicit.xlsx
+VULN_CSV := $(OUTPUT)/demo/eval.csv
+SAFE_CSV := $(OUTPUT)/demo/eval_sanitized.csv
+EXFIL_CSV := $(OUTPUT)/demo/exfil.csv
+DDE_CSV  := $(OUTPUT)/demo/dde.csv
 PORT     := 8000
 # Cesta k souboru ve tvaru pro Windows (explorer.exe cestu z /mnt/c nepřečte).
 WINPATH   = $$(wslpath -w $(1))
 
-.PHONY: help install generate inspect test demo-files demo-csv listen attack safe attack-csv safe-csv clean kill-listener
+.PHONY: help install generate inspect test demo-files demo-csv listen attack safe attack-csv safe-csv exfil-csv dde-csv clean kill-listener
 
 help:
 	@echo "Cíle:"
@@ -24,8 +28,10 @@ help:
 	@echo "  make listen      - spustí listener na 127.0.0.1:$(PORT) (Ctrl+C ukončí)"
 	@echo "  make attack      - vyrobí soubory a otevře ZRANITELNÝ XLSX v Excelu"
 	@echo "  make safe        - otevře OŠETŘENÝ XLSX (bez chyb)"
-	@echo "  make attack-csv  - otevře ZRANITELNÉ CSV v Excelu (sep=, pro české prostředí)"
-	@echo "  make safe-csv    - otevře OŠETŘENÉ CSV (apostrofy)"
+	@echo "  make attack-csv  - CSV jen s vzorci: otevře se OKAMŽITĚ bez dialogů"
+	@echo "  make safe-csv    - tytéž vstupy ošetřené sanitizérem (apostrofy)"
+	@echo "  make exfil-csv   - CSV s HYPERLINK/WEBSERVICE: ukáže bezpečnostní bránu"
+	@echo "  make dde-csv     - CSV s DDE: ukáže bránu pro DDE"
 	@echo "  make clean       - smaže vygenerované soubory"
 
 install:
@@ -69,6 +75,14 @@ attack-csv: demo-csv
 safe-csv:
 	@echo ">> Otevírám OŠETŘENÉ CSV: $(SAFE_CSV)"
 	@explorer.exe $(call WINPATH,$(SAFE_CSV)) || true
+
+exfil-csv: demo-csv
+	@echo ">> Otevírám CSV s exfiltrací (čekej bezpečnostní bránu): $(EXFIL_CSV)"
+	@explorer.exe $(call WINPATH,$(EXFIL_CSV)) || true
+
+dde-csv: demo-csv
+	@echo ">> Otevírám CSV s DDE (čekej bránu pro DDE): $(DDE_CSV)"
+	@explorer.exe $(call WINPATH,$(DDE_CSV)) || true
 
 clean: kill-listener
 	rm -f $(OUTPUT)/*.csv $(OUTPUT)/*.xlsx
