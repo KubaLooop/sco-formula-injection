@@ -32,6 +32,7 @@ CORE=(
   tests
   tools
   results
+  presentation
 )
 
 # Kontrola, že povinné položky existují.
