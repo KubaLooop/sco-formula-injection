@@ -21,9 +21,9 @@ WINPATH   = $$(wslpath -w $(1))
 # LibreOffice na Windows. Když je jinde, přepiš: make lo-attack SOFFICE="/mnt/c/.../soffice.exe"
 SOFFICE  := /mnt/c/Program Files/LibreOffice/program/soffice.exe
 # Otevře soubor ($1) explicitně v LibreOffice Calc.
-LO_OPEN   = "$(SOFFICE)" --calc "$$(wslpath -w $(1))" &
+LO_OPEN   = nohup "$(SOFFICE)" --calc "$$(wslpath -w $(1))" >/dev/null 2>&1 &
 
-.PHONY: help install generate inspect test demo-files demo-csv listen attack safe attack-csv safe-csv exfil-csv dde-csv \
+.PHONY: open lo-open help install generate inspect test demo-files demo-csv listen attack safe attack-csv safe-csv exfil-csv dde-csv \
         attack-dde lo-attack lo-safe lo-attack-dde lo-attack-csv lo-safe-csv lo-exfil-csv lo-dde-csv clean kill-listener
 
 help:
@@ -42,6 +42,14 @@ help:
 	@echo "  make dde-csv     - CSV s DDE: ukáže bránu pro DDE"
 	@echo "  --- totéž v LibreOffice (prefix lo-): lo-attack, lo-safe, lo-attack-csv, lo-safe-csv, lo-exfil-csv, lo-dde-csv"
 	@echo "  make clean       - smaže vygenerované soubory"
+
+# Otevře libovolný MĚŘENÝ soubor. Excel:  make open FILE=output/league_csv.csv
+# LibreOffice:  make lo-open FILE=output/league_csv.csv
+open:
+	@explorer.exe "$$(wslpath -w $(FILE))" || true
+
+lo-open:
+	@"$(SOFFICE)" --calc "$$(wslpath -w $(FILE))" &
 
 install:
 	composer install
