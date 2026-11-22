@@ -9,6 +9,8 @@ OUTPUT   := output
 # s kompatibilní hláškou. Demo je pak plynulejší. Soubor je měřený, nic se v něm neupravuje.
 VULN     := $(OUTPUT)/phpspreadsheet.xlsx
 SAFE     := $(OUTPUT)/phpspreadsheet_explicit.xlsx
+# DDE v XLSX: OpenSpout uloží DDE jako živý vzorec (PhpSpreadsheet ho degraduje na text).
+DDE_XLSX := $(OUTPUT)/openspout_dde.xlsx
 VULN_CSV := $(OUTPUT)/demo/eval.csv
 SAFE_CSV := $(OUTPUT)/demo/eval_sanitized.csv
 EXFIL_CSV := $(OUTPUT)/demo/exfil.csv
@@ -22,7 +24,7 @@ SOFFICE  := /mnt/c/Program Files/LibreOffice/program/soffice.exe
 LO_OPEN   = "$(SOFFICE)" --calc "$$(wslpath -w $(1))" &
 
 .PHONY: help install generate inspect test demo-files demo-csv listen attack safe attack-csv safe-csv exfil-csv dde-csv \
-        lo-attack lo-safe lo-attack-csv lo-safe-csv lo-exfil-csv lo-dde-csv clean kill-listener
+        attack-dde lo-attack lo-safe lo-attack-dde lo-attack-csv lo-safe-csv lo-exfil-csv lo-dde-csv clean kill-listener
 
 help:
 	@echo "Cíle:"
@@ -33,6 +35,7 @@ help:
 	@echo "  make listen      - spustí listener na 127.0.0.1:$(PORT) (Ctrl+C ukončí)"
 	@echo "  make attack      - vyrobí soubory a otevře ZRANITELNÝ XLSX v Excelu"
 	@echo "  make safe        - otevře OŠETŘENÝ XLSX (bez chyb)"
+	@echo "  make attack-dde  - XLSX s DDE (OpenSpout, živý vzorec); calc jen po povolení DDE v Excelu"
 	@echo "  make attack-csv  - CSV jen s vzorci: otevře se OKAMŽITĚ bez dialogů"
 	@echo "  make safe-csv    - tytéž vstupy ošetřené sanitizérem (apostrofy)"
 	@echo "  make exfil-csv   - CSV s HYPERLINK/WEBSERVICE: ukáže bezpečnostní bránu"
@@ -71,6 +74,10 @@ safe:
 	@echo ">> Otevírám OŠETŘENÝ soubor: $(SAFE)"
 	@explorer.exe $(call WINPATH,$(SAFE)) || true
 
+attack-dde: demo-files
+	@echo ">> Otevírám XLSX s DDE: $(DDE_XLSX)  (calc jen po povolení DDE v Centru zabezpečení)"
+	@explorer.exe $(call WINPATH,$(DDE_XLSX)) || true
+
 demo-csv:
 	php demo.php
 
@@ -98,6 +105,10 @@ lo-attack: demo-files
 lo-safe:
 	@echo ">> LibreOffice, OŠETŘENÝ XLSX: $(SAFE)"
 	@$(call LO_OPEN,$(SAFE))
+
+lo-attack-dde: demo-files
+	@echo ">> LibreOffice, XLSX s DDE: $(DDE_XLSX)"
+	@$(call LO_OPEN,$(DDE_XLSX))
 
 lo-attack-csv: demo-csv
 	@echo ">> LibreOffice, ZRANITELNÉ CSV: $(VULN_CSV)"
