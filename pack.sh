@@ -63,8 +63,14 @@ else
   echo "POZOR: AI-LOG.md neexistuje – kurz ho vyžaduje, nezapomeň doplnit." >&2
 fi
 
-if find "$DEST" -path '*/output/*' | grep -q .; then
-  echo "CHYBA: v balíčku se objevil output/ – živé payloady! Přerušeno." >&2
+# Prázdná složka output/ musí v balíčku existovat: generate.php/demo.php do ní
+# zapisují a bez ní spadnou. Posíláme ji BEZ payloadů – jen s .gitkeep.
+mkdir -p "$DEST/output"
+touch "$DEST/output/.gitkeep"
+
+# Pojistka: v output/ nesmí být nic kromě .gitkeep (žádné živé payloady).
+if find "$DEST" -path '*/output/*' ! -name '.gitkeep' | grep -q .; then
+  echo "CHYBA: v balíčku jsou soubory v output/ – živé payloady! Přerušeno." >&2
   exit 1
 fi
 
